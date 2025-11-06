@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaiaFig - The Calm & Creative Web Canvas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/maiafig_logo.png">
+    </head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/maiafig_logo.png" alt="MaiaFig Logo" width="40">
+            <h1>MaiaFig</h1>
+        </div>
+        <nav class="main-nav">
+            <button id="undo-btn" class="nav-btn" title="Undo last action">↩️ Undo</button>
+            <button id="redo-btn" class="nav-btn" title="Redo last undone action">↪️ Redo</button>
+            <button id="save-btn" class="nav-btn" title="Save your artwork">💾 Save</button>
+            <button id="clear-btn" class="nav-btn" title="Clear the canvas">✨ Clear</button>
+            <button id="prompt-btn" class="nav-btn ai-btn" title="Generate image from a text prompt (AI Feature)">💡 AI Prompt</button>
+        </nav>
+        <button class="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+    </header>
+
+    <main class="drawing-interface">
+        <aside class="toolbox">
+            <div class="tool-section">
+                <h2>🎨 Creative Tools</h2>
+                
+                <div class="tool-group">
+                    <label for="color-picker">Brush Color:</label>
+                    <input type="color" id="color-picker" value="#E63946" title="Choose your brush color">
+                </div>
+
+                <div class="tool-group">
+                    <label for="brush-size">Size: <span id="brush-size-val">5</span>px</label>
+                    <input type="range" id="brush-size" min="1" max="100" value="5" title="Adjust the brush thickness">
+                </div>
+                
+                <div class="tool-group">
+                    <label for="opacity-slider">Opacity: <span id="opacity-val">100</span>%</label>
+                    <input type="range" id="opacity-slider" min="0" max="100" value="100" title="Adjust brush opacity">
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>🖌️ Brush Types</h2>
+                <div class="brush-types">
+                    <button class="brush-option active" data-type="pen" title="Standard smooth line">✏️ Pen</button>
+                    <button class="brush-option" data-type="eraser" title="Erase parts of the canvas">🧼 Eraser</button>
+                    <button class="brush-option" data-type="airbrush" title="Soft, scattered spray effect">🌫️ Airbrush</button>
+                    <button class="brush-option" data-type="marker" title="Semi-transparent, flat marker">🖍️ Marker</button>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>✨ Filters & Effects</h2>
+                <div class="tool-group">
+                    <label for="filter-select">Apply Filter:</label>
+                    <select id="filter-select" title="Apply a visual filter to the canvas">
+                        <option value="none">None</option>
+                        <option value="sepia">Sepia (Placeholder)</option>
+                        <option value="grayscale">Grayscale (Placeholder)</option>
+                        <option value="invert">Invert Colors (Placeholder)</option>
+                    </select>
+                </div>
+            </div>
+            
+        </aside>
+
+        <section class="canvas-area">
+            <canvas id="drawing-canvas"></canvas>
+            <div class="canvas-overlay">
+                <p>Welcome to MaiaFig! Start drawing, or try the AI Prompt!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MaiaFig. Create with Calmness, Innovate with Color.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
